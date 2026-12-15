@@ -1139,7 +1139,11 @@ export class HaDataTable extends LitElement {
                         .items=${items}
                         .keyFunction=${this._keyFunction}
                         .renderItem=${renderRow}
-                        ${this._scrollFade.target()}
+                        ${
+                          this._scrollEdges
+                            ? this._scrollFade.target()
+                            : nothing
+                        }
                       ></lit-virtualizer>
                     `
             )
